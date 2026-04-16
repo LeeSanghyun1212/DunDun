@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { fs } from "../utils/responsive";
+import { fs, wp, hp } from "../utils/responsive";
 
 export const styles = StyleSheet.create({
   container: {
@@ -43,9 +43,9 @@ export const styles = StyleSheet.create({
   dayCell: {
     width: "100%",
     alignItems: "center",
-    borderTopWidth: 1,
-    borderRightWidth: 1,
-    borderBottomWidth: 1,
+    borderTopWidth: 0.5,
+    borderRightWidth: 0.5,
+    borderBottomWidth: 0.5,
     borderColor: "#e0e0e0",
   },
   dayNumberContainer: {
@@ -70,22 +70,67 @@ export const styles = StyleSheet.create({
   disabledText: {
     color: "#d9e1e8",
   },
+  // 뱃지 공통 베이스
   scheduleText: {
     fontSize: fs(9),
     color: "#fff",
-    backgroundColor: "#4A90E2",
-    borderRadius: 3,
     overflow: "hidden",
     paddingHorizontal: 3,
     paddingVertical: 1,
     marginTop: 2,
     alignSelf: "stretch",
+  },
+  // 단일 날짜 일정
+  scheduleBadgeSingle: {
     marginHorizontal: 2,
+    borderRadius: 3,
+  },
+  // 연속 일정: 시작일
+  scheduleBadgeStart: {
+    marginLeft: 2,
+    marginRight: 0,
+    borderTopLeftRadius: 3,
+    borderBottomLeftRadius: 3,
+  },
+  // 연속 일정: 중간일
+  scheduleBadgeMiddle: {
+    marginHorizontal: 0,
+  },
+  // 빈 lane 높이 유지용 투명 spacer
+  scheduleSpacer: {
+    opacity: 0,
+  },
+  // 연속 일정: 종료일
+  scheduleBadgeEnd: {
+    marginLeft: 0,
+    marginRight: 2,
+    borderTopRightRadius: 3,
+    borderBottomRightRadius: 3,
   },
   holidayText: {
     color: "#E53935",
   },
   saturdayText: {
     color: "#1E88E5",
+  },
+  toast: {
+    position: "absolute",
+    top: "50%",
+    alignSelf: "center",
+    backgroundColor: "rgba(50, 50, 50, 0.85)",
+    borderRadius: wp(20),
+    paddingHorizontal: wp(18),
+    paddingVertical: hp(8),
+    zIndex: 999,
+  },
+  toastText: {
+    color: "#fff",
+    fontSize: fs(13),
+  },
+  dayCellInRange: {
+    backgroundColor: "rgba(74, 144, 226, 0.12)",
+  },
+  dayCellRangeEdge: {
+    backgroundColor: "rgba(74, 144, 226, 0.28)",
   },
 });
